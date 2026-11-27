@@ -490,7 +490,6 @@ local formatters = {
 local linters = {
    "cmakelang", -- CMake
    "cmakelint", -- CMake
-   "mypy", -- Python
    "shellcheck", -- Bash/sh
 }
 
@@ -549,7 +548,6 @@ vim.lsp.enable("julials")
 require("lint").linters_by_ft = {
    bash = { "shellcheck" },
    cmake = { "cmakelint" },
-   python = { "mypy" },
 }
 local nvim_lint_grp = vim.api.nvim_create_augroup("Nvim-lint", { clear = true })
 vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
