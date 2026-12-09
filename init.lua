@@ -641,7 +641,8 @@ vim.api.nvim_create_autocmd("TextYankPost", {
    pattern = { "*" },
    desc = "Highlights yanked text",
    callback = function()
-      vim.hl.on_yank({ timeout = 200 })
+      ---@diagnostic disable-next-line: deprecated
+      (vim.hl.hl_op or vim.hl.on_yank)({ timeout = 200 })
    end,
 })
 
