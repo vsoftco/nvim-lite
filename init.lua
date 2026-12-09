@@ -85,7 +85,6 @@ vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
-vim.g.vimtex_view_method = "sioyek"
 
 vim.diagnostic.config({
    virtual_text = {
