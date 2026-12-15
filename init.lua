@@ -40,49 +40,43 @@ local plugins = {
 -------------------------------------------------------------------------------
 -- Options
 -------------------------------------------------------------------------------
-vim.opt.background = "dark"
-vim.opt.cursorline = true
-vim.opt.expandtab = true
-vim.opt.exrc = true
-vim.opt.foldlevel = 99
-vim.opt.foldlevelstart = 99
-vim.opt.foldnestmax = 10
-vim.opt.hlsearch = true
-vim.opt.inccommand = "split"
-vim.opt.listchars = { -- special characters
-   -- eol = "⏎",
-   -- space = "␣",
-   tab = ">-",
-   trail = "⋅",
-   nbsp = "~",
-   extends = ">",
-   precedes = "<",
-}
-vim.opt.list = true
-vim.opt.number = true
-vim.opt.relativenumber = true
-vim.opt.scrolloff = 8
-vim.opt.shiftwidth = 4
-vim.opt.softtabstop = 4
-vim.opt.signcolumn = "yes:1"
-vim.opt.spell = true
-vim.opt.spelllang = "en_ca"
-vim.opt.splitbelow = true
-vim.opt.splitright = true
-vim.opt.tabstop = 4
-vim.opt.termguicolors = true
-vim.opt.undofile = true
-vim.opt.updatetime = 250
-vim.opt.virtualedit = "block"
-vim.opt.winborder = "rounded"
+vim.o.background = "dark"
+vim.o.cursorline = true
+vim.o.cursorlineopt = "both"
+vim.o.expandtab = true
+vim.o.exrc = true
+vim.o.foldlevel = 99
+vim.o.foldlevelstart = 99
+vim.o.foldnestmax = 10
+vim.o.hlsearch = true
+vim.o.inccommand = "split"
+-- special characters (eol = "⏎", space = "␣", etc.)
+vim.o.listchars = "tab:>-,trail:⋅,nbsp:~,extends:>,precedes:<"
+vim.o.list = true
+vim.o.number = true
+vim.o.relativenumber = true
+vim.o.scrolloff = 8
+vim.o.shiftwidth = 4
+vim.o.softtabstop = 4
+vim.o.signcolumn = "yes:1"
+vim.o.spell = true
+vim.o.spelllang = "en_ca"
+vim.o.splitbelow = true
+vim.o.splitright = true
+vim.o.tabstop = 4
+vim.o.termguicolors = true
+vim.o.undofile = true
+vim.o.updatetime = 250
+vim.o.virtualedit = "block"
+vim.o.winborder = "rounded"
 
 if vim.fn.executable("rg") == 1 then
-   vim.opt.grepprg = "rg --vimgrep --smart-case --hidden"
-   vim.opt.grepformat = "%f:%l:%c:%m"
+   vim.o.grepprg = "rg --vimgrep --smart-case --hidden"
+   vim.o.grepformat = "%f:%l:%c:%m"
 end
 
-vim.opt_local.foldmethod = "expr"
-vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.o.foldmethod = "expr"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
@@ -632,7 +626,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
    group = generic_grp,
    desc = "Disable spell in terminal buffers",
    callback = function()
-      vim.opt_local.spell = false
+      vim.wo.spell = false
    end,
 })
 
@@ -648,6 +642,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- Open the quickfix window after quickfix commands when results are available
+local quickfix_grp = vim.api.nvim_create_augroup("Quickfix", { clear = true })
 vim.api.nvim_create_autocmd("QuickFixCmdPost", {
    group = quickfix_grp,
    pattern = { "grep", "make", "vimgrep", "helpgrep" },
@@ -662,6 +657,24 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
    pattern = { "lgrep", "lmake", "lvimgrep", "lhelpgrep" },
    desc = "Open location window when results are available",
    command = "lwindow",
+})
+
+-- -- Highlight cursor line only in the active window
+-- vim.api.nvim_create_autocmd({ "WinEnter", "WinLeave" }, {
+--    group = generic_grp,
+--    desc = "Highlight cursor line in active window",
+--    callback = function(ev)
+--       vim.wo.cursorline = ev.event == "WinEnter"
+--    end,
+-- })
+
+-- Highlight cursor line number only in the active window
+vim.api.nvim_create_autocmd({ "WinEnter", "WinLeave" }, {
+   group = generic_grp,
+   desc = "Highlight cursor line number only in the active window",
+   callback = function(ev)
+      vim.wo.cursorlineopt = ev.event == "WinEnter" and "both" or "line"
+   end,
 })
 
 -------------------------------------------------------------------------------
@@ -763,13 +776,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
          "n",
          "gd",
          vim.lsp.buf.definition,
-         { desc = "LSP go to definition", silent = true }
+         { desc = "LSP go to definition", silent = true, buffer = ev.buf }
       )
       vim.keymap.set(
          "n",
          "gD",
          vim.lsp.buf.declaration,
-         { desc = "LSP go to declaration", silent = true }
+         { desc = "LSP go to declaration", silent = true, buffer = ev.buf }
       )
       vim.keymap.set("n", "<leader>ih", function()
          local enabled = vim.lsp.inlay_hint.is_enabled()
