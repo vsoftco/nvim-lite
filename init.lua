@@ -43,7 +43,6 @@ local plugins = {
 vim.o.background = "dark"
 vim.o.cursorline = true
 vim.o.cursorlineopt = "both"
-vim.o.expandtab = true
 vim.o.exrc = true
 vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
@@ -56,27 +55,29 @@ vim.o.list = true
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.scrolloff = 8
-vim.o.shiftwidth = 4
-vim.o.softtabstop = 4
 vim.o.signcolumn = "yes:1"
 vim.o.spell = true
 vim.o.spelllang = "en_ca"
 vim.o.splitbelow = true
 vim.o.splitright = true
-vim.o.tabstop = 4
 vim.o.termguicolors = true
 vim.o.undofile = true
 vim.o.updatetime = 250
 vim.o.virtualedit = "block"
 vim.o.winborder = "rounded"
 
+vim.o.expandtab = true
+vim.o.tabstop = 4
+vim.o.shiftwidth = 0 -- follow tabstop
+vim.o.softtabstop = -1 -- follow shiftwidth
+
+vim.o.foldmethod = "expr"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+
 if vim.fn.executable("rg") == 1 then
    vim.o.grepprg = "rg --vimgrep --smart-case --hidden"
    vim.o.grepformat = "%f:%l:%c:%m"
 end
-
-vim.o.foldmethod = "expr"
-vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
