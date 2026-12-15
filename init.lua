@@ -16,7 +16,7 @@ local plugins = {
    "https://github.com/christoomey/vim-tmux-navigator", -- seamless navigation between Neovim and tmux panes
    "https://github.com/folke/which-key.nvim", -- keymap helper (shows available mappings in a popup)
 
-   -- Colour scheme
+   -- Colour schemes
    "https://github.com/rebelot/kanagawa.nvim", -- colour scheme
 
    -- LSP
@@ -642,8 +642,9 @@ vim.api.nvim_create_autocmd("TextYankPost", {
    end,
 })
 
--- Open the quickfix window after quickfix commands when results are available
 local quickfix_grp = vim.api.nvim_create_augroup("Quickfix", { clear = true })
+
+-- Open the quickfix window after quickfix commands when results are available
 vim.api.nvim_create_autocmd("QuickFixCmdPost", {
    group = quickfix_grp,
    pattern = { "grep", "make", "vimgrep", "helpgrep" },
