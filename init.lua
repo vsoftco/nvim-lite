@@ -289,7 +289,7 @@ require("conform").setup({
    },
    format_on_save = {
       timeout_ms = 500,
-      lsp_fallback = true, -- use LSP if no formatter
+      lsp_fallback = "fallback", -- use LSP if no formatter
    },
 })
 vim.keymap.set("n", "<leader>fm", function()
@@ -395,12 +395,6 @@ vim.keymap.set(
 )
 vim.keymap.set(
    "n",
-   "<leader>fo",
-   "<cmd>FzfLua oldfiles<CR>",
-   { desc = "FzfLua file history", silent = true }
-)
-vim.keymap.set(
-   "n",
    "<leader>fr",
    "<cmd> FzfLua lsp_references <CR>",
    { desc = "FzfLua LSP references" }
@@ -431,7 +425,7 @@ end, { desc = "FzfLua grep string open buffers" })
 vim.keymap.set(
    "n",
    "<leader>fx",
-   "<cmd>FzfLua diagnostics_workspace<CR>",
+   "<cmd>iFzfLua diagnostics_workspace<CR>",
    { desc = "FzfLua diagnostics project", silent = true }
 )
 vim.keymap.set(
@@ -622,12 +616,12 @@ vim.api.nvim_create_autocmd({ "ColorScheme", "VimEnter" }, {
    command = "hi! link SignColumn Normal",
 })
 
--- Disable spell in terminal buffers
+-- Disable spell checking in terminal windows
 vim.api.nvim_create_autocmd("TermOpen", {
    group = generic_grp,
-   desc = "Disable spell in terminal buffers",
+   desc = "Disable spell in terminal windows",
    callback = function()
-      vim.wo.spell = false
+      vim.wo[0][0].spell = false
    end,
 })
 
@@ -642,8 +636,17 @@ vim.api.nvim_create_autocmd("TextYankPost", {
    end,
 })
 
+-- Quickfix lists
 local quickfix_grp = vim.api.nvim_create_augroup("Quickfix", { clear = true })
-
+-- Disable spell checking
+vim.api.nvim_create_autocmd("FileType", {
+   group = quickfix_grp,
+   pattern = { "qf" },
+   desc = "Disable spell checking in quickfix lists",
+   callback = function()
+      vim.wo[0][0].spell = false
+   end,
+})
 -- Open the quickfix window after quickfix commands when results are available
 vim.api.nvim_create_autocmd("QuickFixCmdPost", {
    group = quickfix_grp,
@@ -651,7 +654,6 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
    desc = "Open quickfix window when results are available",
    command = "cwindow",
 })
-
 -- Open the location window after location-list commands when results are
 -- available
 vim.api.nvim_create_autocmd("QuickFixCmdPost", {
@@ -661,23 +663,18 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
    command = "lwindow",
 })
 
--- -- Highlight cursor line only in the active window
--- vim.api.nvim_create_autocmd({ "WinEnter", "WinLeave" }, {
---    group = generic_grp,
---    desc = "Highlight cursor line in active window",
---    callback = function(ev)
---       vim.wo.cursorline = ev.event == "WinEnter"
---    end,
--- })
-
 -- Highlight cursor line number only in the active window
-vim.api.nvim_create_autocmd({ "WinEnter", "WinLeave" }, {
-   group = generic_grp,
-   desc = "Highlight cursor line number only in the active window",
-   callback = function(ev)
-      vim.wo.cursorlineopt = ev.event == "WinEnter" and "both" or "line"
-   end,
-})
+vim.api.nvim_create_autocmd(
+   { "VimEnter", "WinEnter", "BufWinEnter", "WinLeave" },
+   {
+      group = generic_grp,
+      desc = "Set cursorlineopt based on window focus",
+      callback = function(ev)
+         vim.wo[0][0].cursorlineopt = ev.event == "WinLeave" and "line"
+            or "both"
+      end,
+   }
+)
 
 -------------------------------------------------------------------------------
 -- Generic keymaps
@@ -730,7 +727,7 @@ vim.keymap.set(
 )
 
 vim.keymap.set(
-   { "n", "t" },
+   "t",
    "<Esc><Esc>",
    "<C-\\><C-n>",
    { desc = "Exit Terminal mode and return to Normal mode", silent = true }
