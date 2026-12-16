@@ -289,7 +289,7 @@ require("conform").setup({
    },
    format_on_save = {
       timeout_ms = 500,
-      lsp_fallback = "fallback", -- use LSP if no formatter
+      lsp_format = "fallback", -- use LSP if no formatter
    },
 })
 vim.keymap.set("n", "<leader>fm", function()
@@ -425,13 +425,13 @@ end, { desc = "FzfLua grep string open buffers" })
 vim.keymap.set(
    "n",
    "<leader>fx",
-   "<cmd>iFzfLua diagnostics_workspace<CR>",
+   "<cmd> FzfLua diagnostics_workspace<CR>",
    { desc = "FzfLua diagnostics project", silent = true }
 )
 vim.keymap.set(
    "n",
    "<leader>fX",
-   "<cmd>FzfLua diagnostics_document<CR>",
+   "<cmd> FzfLua diagnostics_document <CR>",
    { desc = "FzfLua diagnostics document", silent = true }
 )
 vim.keymap.set("n", "<leader>fy", function()
@@ -575,31 +575,31 @@ vim.g.tmux_navigator_no_mappings = 1
 vim.keymap.set(
    { "n", "t" },
    "<C-h>",
-   "<cmd>TmuxNavigateLeft<CR>",
+   "<cmd> TmuxNavigateLeft <CR>",
    { desc = "Window left", silent = true }
 )
 vim.keymap.set(
    { "n", "t" },
    "<C-w>l",
-   "<cmd>TmuxNavigateRight<CR>",
+   "<cmd> TmuxNavigateRight <CR>",
    { desc = "Window right", silent = true }
 )
 vim.keymap.set(
    { "n", "t" },
    "<C-j>",
-   "<cmd>TmuxNavigateDown<CR>",
+   "<cmd> TmuxNavigateDown <CR>",
    { desc = "Window down", silent = true }
 )
 vim.keymap.set(
    { "n", "t" },
    "<C-k>",
-   "<cmd>TmuxNavigateUp<CR>",
+   "<cmd> TmuxNavigateUp <CR>",
    { desc = "Window up", silent = true }
 )
 vim.keymap.set(
    { "n", "t" },
    "<C-\\>",
-   "<cmd>TmuxNavigatePrevious<CR>",
+   "<cmd> TmuxNavigatePrevious <CR>",
    { desc = "Window previous", silent = true }
 )
 
@@ -679,7 +679,7 @@ vim.api.nvim_create_autocmd(
 -------------------------------------------------------------------------------
 -- Generic keymaps
 -------------------------------------------------------------------------------
-vim.keymap.set("n", "<ESC>", "<cmd>nohlsearch<CR>", { silent = true })
+vim.keymap.set("n", "<ESC>", "<cmd> nohlsearch <CR>", { silent = true })
 
 vim.keymap.set(
    { "n", "x" },
