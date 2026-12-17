@@ -277,7 +277,7 @@ end, {
 -- conform.nvim
 require("conform").setup({
    formatters_by_ft = {
-      cmake = { "cmakelang" },
+      cmake = { "cmake_format" },
       go = { "golines", "gofumpt", "goimports" },
       javascript = { "prettier" },
       json = { "prettier" },
@@ -287,9 +287,11 @@ require("conform").setup({
       sh = { "shfmt" },
       typescript = { "prettier" },
    },
+   default_format_opts = {
+      lsp_format = "fallback",
+   },
    format_on_save = {
       timeout_ms = 500,
-      lsp_format = "fallback", -- use LSP if no formatter
    },
 })
 vim.keymap.set("n", "<leader>fm", function()
@@ -425,7 +427,7 @@ end, { desc = "FzfLua grep string open buffers" })
 vim.keymap.set(
    "n",
    "<leader>fx",
-   "<cmd> FzfLua diagnostics_workspace<CR>",
+   "<cmd> FzfLua diagnostics_workspace <CR>",
    { desc = "FzfLua diagnostics project", silent = true }
 )
 vim.keymap.set(
@@ -707,13 +709,13 @@ vim.keymap.set(
 )
 
 vim.keymap.set(
-   "v",
+   "x",
    "<",
    "<gv",
    { desc = "Indent left (keep selection)", silent = true }
 )
 vim.keymap.set(
-   "v",
+   "x",
    ">",
    ">gv",
    { desc = "Indent right (keep selection)", silent = true }
