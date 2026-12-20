@@ -599,7 +599,7 @@ vim.keymap.set(
    { desc = "Window up", silent = true }
 )
 vim.keymap.set(
-   { "n", "t" },
+   { "n" },
    "<C-\\>",
    "<cmd> TmuxNavigatePrevious <CR>",
    { desc = "Window previous", silent = true }
