@@ -42,11 +42,11 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
+      "rev": "d74c816c4917a3b752adb68b24f82c3900088705",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "outline.nvim": {
-      "rev": "6f95d46ff1d128fd4e6ec77f660caec6ad40a122",
+      "rev": "3d99c3b371f2f833d9a46a312b78408e1edeb0c1",
       "src": "https://github.com/hedyhli/outline.nvim"
     },
     "vim-tmux-navigator": {
